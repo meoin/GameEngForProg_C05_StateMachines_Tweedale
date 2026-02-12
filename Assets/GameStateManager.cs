@@ -7,7 +7,9 @@ public enum GameState
     Init,
     Menu,
     Pause,
-    Playing
+    Settings,
+    Playing,
+    GameOver
 }
 
 public class GameStateManager : MonoBehaviour
@@ -43,10 +45,15 @@ public class GameStateManager : MonoBehaviour
         switch (newState) 
         {
             case GameState.None:
+
+                Time.timeScale = 0;
+
                 Debug.Log("GameState changed to None. This should never happen!");
                 break;
 
             case GameState.Init:
+
+                Time.timeScale = 0;
 
                 Debug.Log("GameState changed to Init");
 
@@ -60,17 +67,59 @@ public class GameStateManager : MonoBehaviour
 
                 // do menu stuff
 
+                ServiceHub.Instance.UIManager.LoadMainMenu();
+
+                Time.timeScale = 0;
+
+                break;
+
+            case GameState.Playing:
+                Debug.Log("GameState changed to Playing");
+
+                // do playing stuff
+
+                ServiceHub.Instance.UIManager.PlayGame();
+
+                Time.timeScale = 1;
+
+                break;
+
+            case GameState.Pause:
+                Debug.Log("GameState changed to Pause");
+
+                // do pausing stuff
+
+                ServiceHub.Instance.UIManager.PauseGame();
+
+                Time.timeScale = 0;
+
+                break;
+
+            case GameState.Settings:
+                Debug.Log("GameState changed to Settings");
+
+                // do settings stuff
+
+                ServiceHub.Instance.UIManager.LoadSettings();
+
+                Time.timeScale = 0;
+
+                break;
+
+            case GameState.GameOver:
+                Debug.Log("GameState changed to Settings");
+
+                // do pausing stuff
+
+                ServiceHub.Instance.UIManager.DisplayGameOver();
+
+                Time.timeScale = 0;
+
                 break;
 
             default:
                 break;
 
         }
-    }
-
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.M)) SetState(GameState.Menu);
-        if (Input.GetKeyDown(KeyCode.P)) SetState(GameState.Pause);
     }
 }
